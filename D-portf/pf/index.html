@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya's Portfolio - Aspiring Web Developer</title>
+<link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Divya's Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="highlight">Divya</span></h1>
+                <p class="subtitle">a BCA student and</p>
+                <p>I am passionate about</p>
+                <div id="typewriter"></div>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn primary">View Projects</a>
+                    <a href="#contact" class="btn secondary">Contact Me</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="WD.avif" alt="Divya - Aspiring Web Developer">
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="about" class="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="About-Me-600x359.webp" alt="About Divya">
+                </div>
+                <div class="about-content">
+                    <h3 id="typing"></h3>
+                    <p>I am a beginner web developer who enjoys building creative and simple websites. I like experimenting with layouts and learning new things in web development.</p>
+                    <div class="skills">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Web Design</span>
+                    </div>
+                    <button onclick="showMore()">Read More</button>
+                    <p id="moreText" style="display: none;">
+                        Currently improving my web development skills, working on small projects to gain experience. 
+                        My goal is to become a skilled web developer and create attractive, user-friendly websites.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="services" class="services">
+            <h2 class="section-title">Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Web Design</h3>
+                    <p>Creating simple and attractive website layouts.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Frontend Development</h3>
+                    <p>Building responsive webpages using HTML, CSS and JavaScript.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>UI/UX Design</h3>
+                    <p>Designing clean and user-friendly interfaces.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Amazon Clone</h3>
+                            <p>Click to view</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Amazon Clone</h3>
+                            <p>E-commerce interface created using HTML and CSS.</p>
+                            <a href="#" class="btn">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>GlowCare</h3>
+                            <p>Click to view</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>GlowCare</h3>
+                            <p>Skincare product website inspired by modern e-commerce layouts.</p>
+                            <a href="#" class="btn">View Project</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <h3>Portfolio</h3>
+                            <p>Click to view</p>
+                        </div>
+                        <div class="card-back">
+                            <h3>Personal Portfolio</h3>
+                            <p>Interactive portfolio showcasing web development skills.</p>
+                            <a href="#" class="btn">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's Connect!</h3>
+                    <p>Interested in working together? Send me a message.</p>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">Email</a>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <input type="text" placeholder="Your Name" id="name" required>
+                    <input type="email" placeholder="Your Email" id="email" required>
+                    <textarea placeholder="Your Message" id="message" required></textarea>
+                    <button type="submit" class="btn primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Divya's Portfolio. Made with ❤️ for web development.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Vanilla typewriter for hero
+        const phrases = ['learning web development.', 'creating simple and attractive websites.'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        const typewriterEl = document.getElementById('typewriter');
+        function typeWriter() {
+            if (charIndex < phrases[phraseIndex].length) {
+                typewriterEl.textContent += phrases[phraseIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                setTimeout(() => {
+                    charIndex = 0;
+                    typewriterEl.textContent = '';
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeWriter();
+                }, 2000);
+            }
+        }
+        typeWriter();
+
+        // About typing animation
+        const text = "Aspiring Web Developer";
+        let i = 0;
+        const typingEl = document.getElementById('typing');
+        function typingAnim() {
+            if (i < text.length) {
+                typingEl.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typingAnim, 100);
+            }
+        }
+        typingAnim();
+
+        // Read more toggle
+        function showMore() {
+            const moreText = document.getElementById('moreText');
+            moreText.style.display = moreText.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // Project card flips
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+            });
+        });
+
+        // Contact form
+        function handleSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            if (name && email && message) {
+                alert(`Thank you ${name}! Message sent successfully.`);
+                e.target.reset();
+            }
+        }
+
+        
+    </script>
+</body>
+</html>
+    
